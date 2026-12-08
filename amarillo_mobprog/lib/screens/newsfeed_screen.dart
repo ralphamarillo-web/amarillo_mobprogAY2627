@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
+
+const String _owl =
+    'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg';
+const String _owl2 =
+    'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg';
+const String _asset = 'assets/images/YOUR_IMAGE.jpg';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -8,69 +14,78 @@ class NewsFeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       children: const [
-        NewsFeedCard(
+        PostCard(
           userName: 'Stephen Amarillo',
           postContent: 'Wazzup!',
           numOfLikes: 100,
           date: 'October 11',
+          profileImageUrl: _asset,
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Frances Soriano',
           postContent: 'Merry Haysler!',
           numOfLikes: 200,
-          hasImage: true,
+          imageUrl: _owl2,
+          profileImageUrl: _owl,
           date: 'December 25',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Hallee Burton',
           postContent: 'Nyay!',
           numOfLikes: 45,
           date: 'November 2',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Jape',
           postContent: 'Sheeeeesh',
           numOfLikes: 312,
-          hasImage: true,
+          imageUrl: _asset,
+          profileImageUrl: _owl,
           date: 'December 2',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Emily Escasa',
           postContent: 'Ikaw naba si Mr. Right?',
           numOfLikes: 87,
+          profileImageUrl: _owl,
           date: 'November 20',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Juan Dela Cruz',
           postContent: 'Ang bakal na Krus!.',
           numOfLikes: 999,
-          hasImage: true,
+          imageUrl: _owl2,
+          profileImageUrl: _owl,
           date: 'November 18',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Ana Kutis',
           postContent: 'Anyone up for a study group tonight?',
           numOfLikes: 23,
+          profileImageUrl: _owl,
           date: 'November 15',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Mark Aeron Gwen',
           postContent: 'Grinder!',
           numOfLikes: 268,
-          hasImage: true,
+          imageUrl: _owl2,
+          profileImageUrl: _owl,
           date: 'November 12',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Liza Mona',
           postContent: 'oh shiii.',
           numOfLikes: 61,
+          profileImageUrl: _owl,
           date: 'November 8',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Piolo Amarillo',
           postContent: 'Ako na ito!',
           numOfLikes: 129,
-          hasImage: true,
+          imageUrl: _owl2,
+          profileImageUrl: _owl,
           date: 'November 5',
         ),
       ],

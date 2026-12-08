@@ -2,18 +2,70 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+// Network image if the path starts with http, asset image otherwise.
+// Shows a fallback when the path is empty or the image fails to load.
+Widget buildImage(String? path, {BoxFit fit = BoxFit.cover, Widget? fallback}) {
+  final Widget placeholder =
+      fallback ??
+      Container(
+        color: Colors.grey[300],
+        child: const Center(
+          child: Icon(Icons.image_not_supported, color: Colors.grey),
+        ),
+      );
+  final String value = (path ?? '').trim();
+
+  if (value.isEmpty) return placeholder;
+
+  if (value.startsWith('http')) {
+    return Image.network(
+      value,
+      fit: fit,
+      width: double.infinity,
+      height: double.infinity,
+      errorBuilder: (context, error, stackTrace) => placeholder,
+    );
+  }
+  return Image.asset(
+    value,
+    fit: fit,
+    width: double.infinity,
+    height: double.infinity,
+    errorBuilder: (context, error, stackTrace) => placeholder,
+  );
+}
+
+// Round profile picture that handles network, asset, and empty values.
+Widget buildAvatar(String? path, double size) {
+  return ClipOval(
+    child: SizedBox(
+      width: size,
+      height: size,
+      child: buildImage(
+        path,
+        fallback: Container(
+          color: Colors.grey[300],
+          child: Icon(Icons.person, size: size * 0.7, color: Colors.grey[700]),
+        ),
+      ),
+    ),
+  );
+}
+
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
-  final bool hasImage;
-  const NewsFeedCard({
+  final String imageUrl;
+  final String profileImageUrl;
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
     this.numOfLikes = 0,
-    this.hasImage = false,
+    this.imageUrl = '',
+    this.profileImageUrl = '',
     required this.date,
   });
 
@@ -29,16 +81,7 @@ class NewsFeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                ClipOval(
-                  child: Image(
-                    image: const NetworkImage(
-                      'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
-                    ),
-                    width: ScreenUtil().setSp(36),
-                    height: ScreenUtil().setSp(36),
-                    fit: BoxFit.cover,
-                  ),
-                ),
+                buildAvatar(profileImageUrl, ScreenUtil().setSp(36)),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,12 +124,11 @@ class NewsFeedCard extends StatelessWidget {
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            hasImage == true
-                ? Image.network(
-                    'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+            imageUrl.trim().isNotEmpty
+                ? SizedBox(
                     width: double.infinity,
                     height: ScreenUtil().setHeight(250),
-                    fit: BoxFit.cover,
+                    child: buildImage(imageUrl),
                   )
                 : SizedBox(height: ScreenUtil().setHeight(1)),
             Row(
@@ -132,16 +174,7 @@ class NewsFeedCard extends StatelessWidget {
 
             Row(
               children: [
-                ClipOval(
-                  child: Image(
-                    image: const NetworkImage(
-                      'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
-                    ),
-                    width: ScreenUtil().setSp(24),
-                    height: ScreenUtil().setSp(24),
-                    fit: BoxFit.cover,
-                  ),
-                ),
+                buildAvatar(profileImageUrl, ScreenUtil().setSp(24)),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Container(
                   padding: EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 0),
