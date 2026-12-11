@@ -18,7 +18,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   final String _fullName = 'Ralph Stephen E. Amarillo';
   final String _coverUrl = 'https://picsum.photos/id/1018/800/400';
-  final String _profileUrl = 'assets/images/op1.jpg';
+  final String _profileUrl = 'assets/images/op1.png';
 
   final String _followers = '143';
   final String _following = '3';

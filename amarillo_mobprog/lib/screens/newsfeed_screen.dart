@@ -13,15 +13,15 @@ class NewsFeedScreen extends StatelessWidget {
           postContent: 'Wazzup!',
           numOfLikes: 100,
           date: 'October 11',
-          imageUrl: 'assets/images/post1.jpg',
-          profileImageUrl: 'assets/images/op1.jpg',
+          imageUrl: 'assets/images/post1.png',
+          profileImageUrl: 'assets/images/op1.png',
         ),
         PostCard(
           userName: 'Frances Soriano',
           postContent: 'Merry Haysler!',
           numOfLikes: 200,
-          imageUrl: 'assets/images/post2.jpg',
-          profileImageUrl: 'assets/images/op2.jpg',
+          imageUrl: 'assets/images/post2.png',
+          profileImageUrl: 'assets/images/op2.png',
           date: 'December 25',
         ),
         PostCard(
@@ -29,7 +29,7 @@ class NewsFeedScreen extends StatelessWidget {
           postContent: 'Nyay!',
           numOfLikes: 45,
           imageUrl: 'assets/images/post3.jpg',
-          profileImageUrl: 'assets/images/op3.jpg',
+          profileImageUrl: 'assets/images/op3.png',
           date: 'November 2',
         ),
         PostCard(
@@ -37,7 +37,7 @@ class NewsFeedScreen extends StatelessWidget {
           postContent: 'Sheeeeesh',
           numOfLikes: 312,
           imageUrl: 'assets/images/post4.jpg',
-          profileImageUrl: 'assets/images/op4.jpg',
+          profileImageUrl: 'assets/images/op4.png',
           date: 'December 2',
         ),
         PostCard(
@@ -45,7 +45,7 @@ class NewsFeedScreen extends StatelessWidget {
           postContent: 'Ikaw naba si Mr. Right?',
           numOfLikes: 87,
           imageUrl: 'assets/images/post5.jpg',
-          profileImageUrl: 'assets/images/op5.jpg',
+          profileImageUrl: 'assets/images/op5.png',
           date: 'November 20',
         ),
         PostCard(
@@ -53,7 +53,7 @@ class NewsFeedScreen extends StatelessWidget {
           postContent: 'Ang bakal na Krus!.',
           numOfLikes: 999,
           imageUrl: 'assets/images/post6.jpg',
-          profileImageUrl: 'assets/images/op6.jpg',
+          profileImageUrl: 'assets/images/op6.png',
           date: 'November 18',
         ),
         PostCard(
@@ -61,7 +61,7 @@ class NewsFeedScreen extends StatelessWidget {
           postContent: 'Anyone up for a study group tonight?',
           numOfLikes: 23,
           imageUrl: 'assets/images/post7.jpg',
-          profileImageUrl: 'assets/images/op7.jpg',
+          profileImageUrl: 'assets/images/op7.png',
           date: 'November 15',
         ),
         PostCard(
@@ -69,7 +69,7 @@ class NewsFeedScreen extends StatelessWidget {
           postContent: 'Grinder!',
           numOfLikes: 268,
           imageUrl: 'assets/images/post8.jpg',
-          profileImageUrl: 'assets/images/op8.jpg',
+          profileImageUrl: 'assets/images/op8.png',
           date: 'November 12',
         ),
         PostCard(
@@ -77,7 +77,7 @@ class NewsFeedScreen extends StatelessWidget {
           postContent: 'oh shiii.',
           numOfLikes: 61,
           imageUrl: 'assets/images/post9.jpg',
-          profileImageUrl: 'assets/images/op9.jpg',
+          profileImageUrl: 'assets/images/op9.png',
           date: 'November 8',
         ),
         PostCard(
@@ -85,7 +85,7 @@ class NewsFeedScreen extends StatelessWidget {
           postContent: 'Ako na ito!',
           numOfLikes: 129,
           imageUrl: 'assets/images/post10.jpg',
-          profileImageUrl: 'assets/images/op10.jpg',
+          profileImageUrl: 'assets/images/op10.png',
           date: 'November 5',
         ),
       ],
