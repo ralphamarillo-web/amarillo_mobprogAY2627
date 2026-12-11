@@ -18,8 +18,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   final String _fullName = 'Ralph Stephen E. Amarillo';
   final String _coverUrl = 'https://picsum.photos/id/1018/800/400';
-  final String _profileUrl =
-      'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg';
+  final String _profileUrl = 'assets/images/op1.jpg';
 
   final String _followers = '143';
   final String _following = '3';
@@ -193,6 +192,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           postContent: 'Santa, alam mo na.',
           numOfLikes: 100,
           date: 'October 11',
+          imageUrl: 'assets/images/post11.jpg',
           profileImageUrl: _profileUrl,
         ),
         PostCard(
@@ -200,7 +200,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           postContent: 'me nung kami pa',
           numOfLikes: 100,
           date: 'October 11',
-          imageUrl: 'https://picsum.photos/id/237/600/400',
+          imageUrl: 'assets/images/post12.jpg',
           profileImageUrl: _profileUrl,
         ),
         PostCard(
@@ -208,7 +208,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           postContent: 'oshiii',
           numOfLikes: 100,
           date: 'October 11',
-          imageUrl: 'https://picsum.photos/id/1025/600/400',
+          imageUrl: 'assets/images/post13.jpg',
           profileImageUrl: _profileUrl,
         ),
         PostCard(
@@ -216,7 +216,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           postContent: 'I love posting',
           numOfLikes: 0,
           date: 'October 11',
-          imageUrl: 'https://picsum.photos/id/1074/600/400',
+          imageUrl: 'assets/images/post14.jpg',
           profileImageUrl: _profileUrl,
         ),
       ],
@@ -230,20 +230,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
           name: 'Studies',
           post: 'National University',
           description: 'Information Technology',
-          imageUrl:
+          profileImageUrl:
               'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
+          atProfile: true,
         ),
         CustomInformation(
           name: 'Lives in',
           post: 'Sampaloc Manila',
           description: 'Mauban Quezon',
           icon: Icon(Icons.home, size: ScreenUtil().setSp(35)),
+          atProfile: true,
         ),
         CustomInformation(
           name: 'Interests',
           post: 'Online Games',
           description: 'I like shooting enemies and winning',
-          imageUrl: 'https://picsum.photos/id/237/200/200',
+          profileImageUrl: 'https://picsum.photos/id/237/200/200',
+          atProfile: true,
         ),
       ],
     );
